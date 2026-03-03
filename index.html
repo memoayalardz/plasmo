@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PLASMO — Portafolio</title>
+  <title>PLASMO — Portafolio + CASH</title>
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,30 +18,23 @@
       theme: {
         extend: {
           fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
-          boxShadow: {
-            soft: "0 10px 30px rgba(0,0,0,.08)",
-          },
+          boxShadow: { soft: "0 10px 30px rgba(0,0,0,.08)" },
           keyframes: {
             floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },
             shimmer: { "0%": { backgroundPosition: "0% 50%" }, "100%": { backgroundPosition: "100% 50%" } },
           },
-          animation: {
-            floaty: "floaty 6s ease-in-out infinite",
-            shimmer: "shimmer 10s linear infinite",
-          }
+          animation: { floaty: "floaty 6s ease-in-out infinite", shimmer: "shimmer 10s linear infinite" }
         }
       }
     }
   </script>
 
   <style>
-    /* Animación suave */
     html { scroll-behavior: smooth; }
-    /* Glass blur fallback */
     .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    /* Reveal animations (JS agrega/remove clases) */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.show { opacity: 1; transform: translateY(0); }
+    .mono { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 
@@ -68,7 +61,8 @@
           </div>
         </a>
 
-        <div class="hidden md:flex items-center gap-6 text-sm text-slate-200">
+        <!-- Links: Portafolio -->
+        <div class="hidden md:flex items-center gap-6 text-sm text-slate-200" id="navPortfolio">
           <a class="hover:text-white" href="#servicios">Servicios</a>
           <a class="hover:text-white" href="#proyectos">Proyectos</a>
           <a class="hover:text-white" href="#proceso">Proceso</a>
@@ -76,7 +70,21 @@
           <a class="hover:text-white" href="#contacto">Contacto</a>
         </div>
 
+        <!-- Links: CASH -->
+        <div class="hidden md:flex items-center gap-6 text-sm text-slate-200" id="navCash">
+          <a class="hover:text-white" href="#cash">Organizador</a>
+          <a class="hover:text-white" href="#cash#resumen">Resumen</a>
+          <a class="hover:text-white" href="#cash#transacciones">Transacciones</a>
+        </div>
+
         <div class="flex items-center gap-2">
+          <!-- Botón para cambiar vista -->
+          <a id="btnGoCash" href="#cash"
+             class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10 transition">
+            <span>Ir a CASH</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
           <a id="ctaNav" href="#contacto"
              class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-bold hover:opacity-90 transition">
             <span>Solicitar cotización</span>
@@ -87,404 +95,469 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section id="inicio" class="mx-auto max-w-6xl px-4 pt-10 pb-6 md:pt-16 md:pb-12">
-    <div class="grid md:grid-cols-2 gap-10 items-center">
-      <div class="reveal">
-        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
-          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          Disponible para proyectos (Saltillo / remoto)
-        </div>
-
-        <h1 class="mt-4 text-4xl md:text-5xl font-black tracking-tight">
-          Sitios y sistemas que <span class="text-cyan-300">sí venden</span> y se mantienen solos.
-        </h1>
-
-        <p class="mt-4 text-slate-200 leading-relaxed">
-          Soy <span class="font-semibold">Luis Guillermo Ayala Rodríguez</span>.
-          Desarrollo web moderno con <span class="font-semibold">Tailwind</span>, <span class="font-semibold">JavaScript</span>,
-          backends en <span class="font-semibold">PHP/MySQL</span> y dashboards.
-          Te ayudo a tener presencia profesional y procesos más rápidos: cotizaciones, reservas, reportes, CRUDs, etc.
-        </p>
-
-        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <a id="waHero" href="#" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
-            <span>WhatsApp ahora</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a href="#proyectos" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
-            Ver trabajos
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <div class="mt-6 flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Landing Pages</span>
-          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Sistemas a medida</span>
-          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">APIs / JWT</span>
-          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Mantenimiento</span>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <div class="relative rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft overflow-hidden">
-          <div class="absolute -top-16 -right-24 h-56 w-56 rounded-full bg-cyan-400/20 blur-2xl animate-floaty"></div>
-          <div class="absolute -bottom-20 -left-24 h-56 w-56 rounded-full bg-fuchsia-400/15 blur-2xl animate-floaty"></div>
-
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <div class="text-sm text-slate-300">Entrega típica</div>
-              <div class="text-2xl font-black mt-1">7–14 días</div>
-            </div>
-            <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2 text-xs text-slate-200">
-              <div class="font-bold">Enfoque</div>
-              <div>Clientes · Conversión</div>
-            </div>
+  <!-- =========================
+       VIEW: PORTAFOLIO (tu HTML)
+  ========================== -->
+  <main id="viewPortfolio">
+    <!-- HERO -->
+    <section id="inicio" class="mx-auto max-w-6xl px-4 pt-10 pb-6 md:pt-16 md:pb-12">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Disponible para proyectos (Saltillo / remoto)
           </div>
 
-          <div class="mt-6 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-              <div class="text-xs text-slate-300">Stack</div>
-              <div class="mt-1 font-bold">Tailwind · JS · PHP · MySQL</div>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-              <div class="text-xs text-slate-300">Extras</div>
-              <div class="mt-1 font-bold">SEO · Performance · Analytics</div>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4 col-span-2">
-              <div class="text-xs text-slate-300">Lo que te entrego</div>
-              <div class="mt-1 font-bold">Diseño + código + versión móvil + botón WhatsApp + guía de uso</div>
-            </div>
-          </div>
+          <h1 class="mt-4 text-4xl md:text-5xl font-black tracking-tight">
+            Sitios y sistemas que <span class="text-cyan-300">sí venden</span> y se mantienen solos.
+          </h1>
 
-          <div class="mt-6 rounded-2xl border border-white/10 bg-gradient-to-r from-white/10 via-white/5 to-white/10 bg-[length:200%_200%] animate-shimmer p-4">
-            <div class="text-sm font-extrabold">¿Quieres algo simple y efectivo?</div>
-            <div class="text-sm text-slate-200 mt-1">Una landing que convierta + WhatsApp + testimonios + mapa + galería.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LOGOS / SOCIAL PROOF -->
-  <section class="mx-auto max-w-6xl px-4 pb-8">
-    <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-      <div class="text-xs text-slate-300">Ideal para</div>
-      <div class="mt-2 grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Estéticas / Salones</div>
-        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Restaurantes / Bares</div>
-        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Servicios técnicos</div>
-        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Gobierno / Reportes</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section id="servicios" class="mx-auto max-w-6xl px-4 py-10">
-    <div class="reveal flex items-end justify-between gap-4">
-      <div>
-        <h2 class="text-3xl font-black tracking-tight">Servicios</h2>
-        <p class="mt-2 text-slate-200">Paquetes claros. Sin humo. Enfocado a resultados.</p>
-      </div>
-      <a href="#contacto" class="hidden md:inline-flex items-center gap-2 text-sm font-bold text-cyan-300 hover:text-cyan-200">
-        Pedir propuesta <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <div class="mt-6 grid md:grid-cols-3 gap-4">
-      <!-- Servicio 1 -->
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="text-sm text-slate-300">Para vender ya</div>
-        <div class="mt-1 text-xl font-extrabold">Landing Page</div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-200">
-          <li>✅ Diseño moderno + móvil</li>
-          <li>✅ Botón WhatsApp + CTA</li>
-          <li>✅ Secciones: servicios, galería, mapa</li>
-          <li>✅ SEO básico + performance</li>
-        </ul>
-        <div class="mt-5 flex items-center justify-between">
-          <span class="text-xs text-slate-300">Entrega: 7–10 días</span>
-          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
-        </div>
-      </div>
-
-      <!-- Servicio 2 -->
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="text-sm text-slate-300">Automatiza tu chamba</div>
-        <div class="mt-1 text-xl font-extrabold">Sistema a medida</div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-200">
-          <li>✅ CRUD (usuarios, roles, permisos)</li>
-          <li>✅ Reportes PDF / Word</li>
-          <li>✅ Dashboards y filtros</li>
-          <li>✅ API REST + JWT</li>
-        </ul>
-        <div class="mt-5 flex items-center justify-between">
-          <span class="text-xs text-slate-300">Entrega: según alcance</span>
-          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
-        </div>
-      </div>
-
-      <!-- Servicio 3 -->
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="text-sm text-slate-300">Que no se caiga</div>
-        <div class="mt-1 text-xl font-extrabold">Mantenimiento</div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-200">
-          <li>✅ Cambios de texto/imagenes</li>
-          <li>✅ Backups y actualizaciones</li>
-          <li>✅ Optimización velocidad</li>
-          <li>✅ Soporte técnico</li>
-        </ul>
-        <div class="mt-5 flex items-center justify-between">
-          <span class="text-xs text-slate-300">Mensual o por evento</span>
-          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="proyectos" class="mx-auto max-w-6xl px-4 py-10">
-    <div class="reveal">
-      <h2 class="text-3xl font-black tracking-tight">Proyectos</h2>
-      <p class="mt-2 text-slate-200">Ejemplos listos para clientes. Cambia títulos y links por los tuyos.</p>
-    </div>
-
-    <div class="mt-6 grid md:grid-cols-2 gap-4">
-      <!-- Proyecto -->
-      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-extrabold">Sistema de Reuniones y Acuerdos</h3>
-            <p class="mt-2 text-sm text-slate-200">
-              Registro de reuniones, órdenes del día, acuerdos, seguimientos y adjuntos. Exporta reportes y controla permisos por usuario.
-            </p>
-          </div>
-          <span class="rounded-full bg-cyan-400/15 border border-cyan-300/20 text-cyan-200 text-xs px-3 py-1">Web App</span>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">PHP</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">MySQL</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JWT</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Tailwind</span>
-        </div>
-        <div class="mt-5 flex gap-3">
-          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
-          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
-        </div>
-      </article>
-
-      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-extrabold">Dashboard de Indicadores</h3>
-            <p class="mt-2 text-sm text-slate-200">
-              Filtros por tema/fecha, tabla paginada y resumen anual. Ideal para reportes ejecutivos con gráficos.
-            </p>
-          </div>
-          <span class="rounded-full bg-fuchsia-400/15 border border-fuchsia-300/20 text-fuchsia-200 text-xs px-3 py-1">Dashboard</span>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JavaScript</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Fetch API</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">API REST</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Charts</span>
-        </div>
-        <div class="mt-5 flex gap-3">
-          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
-          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
-        </div>
-      </article>
-
-      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-extrabold">Landing Page para negocio</h3>
-            <p class="mt-2 text-sm text-slate-200">
-              Página de alto impacto con galería, menú/servicios, reseñas, mapa y CTA directo a WhatsApp.
-            </p>
-          </div>
-          <span class="rounded-full bg-emerald-400/15 border border-emerald-300/20 text-emerald-200 text-xs px-3 py-1">Marketing</span>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Tailwind</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">SEO</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Performance</span>
-        </div>
-        <div class="mt-5 flex gap-3">
-          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
-          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
-        </div>
-      </article>
-
-      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-extrabold">Organizador / Calculadora de gastos</h3>
-            <p class="mt-2 text-sm text-slate-200">
-              Formulario con cálculos, categorías, totales, exportación y guardado local. Ideal para negocios y finanzas personales.
-            </p>
-          </div>
-          <span class="rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs px-3 py-1">Tool</span>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">HTML</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JS</span>
-          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">LocalStorage</span>
-        </div>
-        <div class="mt-5 flex gap-3">
-          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
-          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- PROCESO -->
-  <section id="proceso" class="mx-auto max-w-6xl px-4 py-10">
-    <div class="reveal">
-      <h2 class="text-3xl font-black tracking-tight">Proceso de trabajo</h2>
-      <p class="mt-2 text-slate-200">Esto aumenta confianza y te cierra más ventas.</p>
-    </div>
-
-    <div class="mt-6 grid md:grid-cols-4 gap-4">
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <div class="text-xs text-slate-300">Paso 1</div>
-        <div class="mt-1 font-extrabold">Diagnóstico</div>
-        <div class="mt-2 text-sm text-slate-200">Objetivo, audiencia, oferta y contenido.</div>
-      </div>
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <div class="text-xs text-slate-300">Paso 2</div>
-        <div class="mt-1 font-extrabold">Diseño</div>
-        <div class="mt-2 text-sm text-slate-200">Propuesta visual + estructura de conversión.</div>
-      </div>
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <div class="text-xs text-slate-300">Paso 3</div>
-        <div class="mt-1 font-extrabold">Desarrollo</div>
-        <div class="mt-2 text-sm text-slate-200">Implementación, animaciones, performance, SEO.</div>
-      </div>
-      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <div class="text-xs text-slate-300">Paso 4</div>
-        <div class="mt-1 font-extrabold">Entrega</div>
-        <div class="mt-2 text-sm text-slate-200">Publicación + guía de uso + soporte inicial.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIOS -->
-  <section id="testimonios" class="mx-auto max-w-6xl px-4 py-10">
-    <div class="reveal">
-      <h2 class="text-3xl font-black tracking-tight">Testimonios</h2>
-      <p class="mt-2 text-slate-200">Pon 2–3 reales. Si no tienes, usa reseñas de Facebook y pide permiso.</p>
-    </div>
-
-    <div class="mt-6 grid md:grid-cols-3 gap-4">
-      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <blockquote class="text-sm text-slate-200">“Nos dejó la página lista para vender. La gente ya pregunta directo por WhatsApp.”</blockquote>
-        <figcaption class="mt-4 text-xs text-slate-300">— Cliente de negocio local</figcaption>
-      </figure>
-      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <blockquote class="text-sm text-slate-200">“El sistema nos redujo mucho trabajo manual. Reportes claros y filtros rápidos.”</blockquote>
-        <figcaption class="mt-4 text-xs text-slate-300">— Usuario administrativo</figcaption>
-      </figure>
-      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
-        <blockquote class="text-sm text-slate-200">“Buen soporte. Resuelve rápido y deja todo documentado.”</blockquote>
-        <figcaption class="mt-4 text-xs text-slate-300">— Cliente de mantenimiento</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto" class="mx-auto max-w-6xl px-4 py-12">
-    <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10 shadow-soft">
-      <div class="grid md:grid-cols-2 gap-8 items-start">
-        <div>
-          <h2 class="text-3xl font-black tracking-tight">¿Listo para cotizar?</h2>
-          <p class="mt-2 text-slate-200">
-            Si me dices <span class="font-semibold">qué vendes</span>, <span class="font-semibold">tu ciudad</span> y
-            <span class="font-semibold">qué quieres lograr</span>, te propongo una solución y tiempos.
+          <p class="mt-4 text-slate-200 leading-relaxed">
+            Soy <span class="font-semibold">Luis Guillermo Ayala Rodríguez</span>.
+            Desarrollo web moderno con <span class="font-semibold">Tailwind</span>, <span class="font-semibold">JavaScript</span>,
+            backends en <span class="font-semibold">PHP/MySQL</span> y dashboards.
           </p>
 
-          <div class="mt-5 flex flex-col sm:flex-row gap-3">
-            <a id="waContact" href="#"
-               class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
-              WhatsApp
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a id="waHero" href="#" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
+              <span>WhatsApp ahora</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="mailto:lguillermoayala@hotmail.com"
-               class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
-              Correo
+            <a href="#proyectos" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+              Ver trabajos
               <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <div class="mt-6 text-sm text-slate-200">
-            <div class="font-extrabold">Contacto directo</div>
-            <div class="mt-1 text-slate-300">
-              Email: <span class="text-slate-100">lguillermoayala@hotmail.com</span><br />
-              WhatsApp: <span class="text-slate-100">844 295 8861</span>
-            </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs">
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Landing Pages</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Sistemas a medida</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">APIs / JWT</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Mantenimiento</span>
           </div>
         </div>
 
-        <form class="rounded-3xl border border-white/10 bg-slate-950/40 p-6" id="contactForm">
-          <div class="text-sm font-extrabold">Mensaje rápido</div>
-          <p class="mt-1 text-xs text-slate-300">Esto abrirá WhatsApp con tu mensaje armado.</p>
+        <div class="reveal">
+          <div class="relative rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft overflow-hidden">
+            <div class="absolute -top-16 -right-24 h-56 w-56 rounded-full bg-cyan-400/20 blur-2xl animate-floaty"></div>
+            <div class="absolute -bottom-20 -left-24 h-56 w-56 rounded-full bg-fuchsia-400/15 blur-2xl animate-floaty"></div>
 
-          <div class="mt-4 space-y-3">
-            <div>
-              <label class="text-xs text-slate-300">Tu nombre</label>
-              <input id="fNombre" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40" placeholder="Ej. Karla" />
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="text-sm text-slate-300">Entrega típica</div>
+                <div class="text-2xl font-black mt-1">7–14 días</div>
+              </div>
+              <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2 text-xs text-slate-200">
+                <div class="font-bold">Enfoque</div>
+                <div>Clientes · Conversión</div>
+              </div>
             </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="text-xs text-slate-300">Stack</div>
+                <div class="mt-1 font-bold">Tailwind · JS · PHP · MySQL</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="text-xs text-slate-300">Extras</div>
+                <div class="mt-1 font-bold">SEO · Performance · Analytics</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4 col-span-2">
+                <div class="text-xs text-slate-300">Lo que te entrego</div>
+                <div class="mt-1 font-bold">Diseño + código + móvil + WhatsApp + guía</div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-gradient-to-r from-white/10 via-white/5 to-white/10 bg-[length:200%_200%] animate-shimmer p-4">
+              <div class="text-sm font-extrabold">¿Quieres algo simple y efectivo?</div>
+              <div class="text-sm text-slate-200 mt-1">Una landing que convierta + WhatsApp + testimonios + mapa + galería.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="mx-auto max-w-6xl px-4 py-10">
+      <div class="reveal">
+        <h2 class="text-3xl font-black tracking-tight">Servicios</h2>
+        <p class="mt-2 text-slate-200">Paquetes claros. Sin humo. Enfocado a resultados.</p>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="text-sm text-slate-300">Para vender ya</div>
+          <div class="mt-1 text-xl font-extrabold">Landing Page</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-200">
+            <li>✅ Diseño moderno + móvil</li>
+            <li>✅ Botón WhatsApp + CTA</li>
+            <li>✅ Secciones: servicios, galería, mapa</li>
+            <li>✅ SEO básico + performance</li>
+          </ul>
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-xs text-slate-300">Entrega: 7–10 días</span>
+            <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="text-sm text-slate-300">Automatiza tu chamba</div>
+          <div class="mt-1 text-xl font-extrabold">Sistema a medida</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-200">
+            <li>✅ CRUD (usuarios, roles, permisos)</li>
+            <li>✅ Reportes PDF / Word</li>
+            <li>✅ Dashboards y filtros</li>
+            <li>✅ API REST + JWT</li>
+          </ul>
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-xs text-slate-300">Entrega: según alcance</span>
+            <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="text-sm text-slate-300">Que no se caiga</div>
+          <div class="mt-1 text-xl font-extrabold">Mantenimiento</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-200">
+            <li>✅ Cambios de texto/imagenes</li>
+            <li>✅ Backups y actualizaciones</li>
+            <li>✅ Optimización velocidad</li>
+            <li>✅ Soporte técnico</li>
+          </ul>
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-xs text-slate-300">Mensual o por evento</span>
+            <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="mx-auto max-w-6xl px-4 py-10">
+      <div class="reveal">
+        <h2 class="text-3xl font-black tracking-tight">Proyectos</h2>
+        <p class="mt-2 text-slate-200">Incluye tu herramienta CASH como demo.</p>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <label class="text-xs text-slate-300">¿Qué necesitas?</label>
-              <select id="fNecesidad" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40">
-                <option>Landing Page</option>
-                <option>Sistema a medida</option>
-                <option>Mantenimiento</option>
-                <option>Otro</option>
+              <h3 class="text-xl font-extrabold">Organizador / Calculadora de gastos</h3>
+              <p class="mt-2 text-sm text-slate-200">
+                Formulario con cálculos, categorías, totales, exportación y guardado local.
+              </p>
+            </div>
+            <span class="rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs px-3 py-1">Tool</span>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs">
+            <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">HTML</span>
+            <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JS</span>
+            <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">LocalStorage</span>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <a href="#cash" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Abrir CASH</a>
+            <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO (recortado aquí para no duplicar) -->
+    <section id="contacto" class="mx-auto max-w-6xl px-4 py-12">
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10 shadow-soft">
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-3xl font-black tracking-tight">¿Listo para cotizar?</h2>
+            <p class="mt-2 text-slate-200">
+              Te propongo una solución y tiempos.
+            </p>
+
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+              <a id="waContact" href="#"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
+                WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a href="mailto:lguillermoayala@hotmail.com"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+                Correo <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm font-extrabold">Tip:</div>
+            <p class="mt-2 text-sm text-slate-200">
+              Puedes mostrar CASH como demo en tu portafolio para cerrar clientes.
+            </p>
+            <a href="#cash" class="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-extrabold hover:opacity-90 transition">
+              Abrir CASH <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-8 text-center text-xs text-slate-400">
+        © <span id="year"></span> PLASMO · <a class="underline hover:text-slate-200" href="#inicio">Volver arriba</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================
+       VIEW: CASH (tu organizador)
+  ========================== -->
+  <main id="viewCash" class="hidden">
+    <section class="mx-auto max-w-6xl px-4 pt-10 pb-10">
+      <div class="reveal flex items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+            CASH · Organizador de Gastos
+          </div>
+          <h1 class="mt-4 text-4xl md:text-5xl font-black tracking-tight">
+            Control mensual <span class="text-cyan-300">sin Excel</span>.
+          </h1>
+          <p class="mt-3 text-slate-200">
+            Registro • Presupuesto • Resumen (50/30/20) • Exportación
+          </p>
+        </div>
+        <a href="#inicio"
+          class="hidden md:inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+          ← Volver a PLASMO
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Col 1 -->
+        <section class="lg:col-span-1 space-y-4">
+          <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-lg">Categorías</h2>
+              <button id="btnAddCat" class="text-sm px-3 py-2 rounded-xl bg-white text-slate-950 font-extrabold hover:opacity-90">+ Agregar</button>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Tipo: Necesidades / Deseos / Futuro</p>
+            <div class="mt-4 space-y-2" id="catList"></div>
+          </div>
+
+          <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft">
+            <h2 class="font-extrabold text-lg">Presupuesto mensual</h2>
+            <p class="text-xs text-slate-300 mt-1">Presupuestado vs Real por categoría</p>
+
+            <div class="mt-3 overflow-auto">
+              <table class="w-full text-sm">
+                <thead class="text-slate-300">
+                  <tr class="border-b border-white/10">
+                    <th class="text-left py-2 pr-2">Categoría</th>
+                    <th class="text-right py-2 px-2">Pres.</th>
+                    <th class="text-right py-2 px-2">Real</th>
+                    <th class="text-right py-2 pl-2">Dif.</th>
+                  </tr>
+                </thead>
+                <tbody id="budgetTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Col 2 -->
+        <section class="lg:col-span-2 space-y-4">
+          <div id="transacciones" class="reveal rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft">
+            <h2 class="font-extrabold text-lg">Registrar movimiento</h2>
+
+            <form id="txForm" class="mt-3 grid grid-cols-1 md:grid-cols-6 gap-2">
+              <input id="txDate" type="date"
+                class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 md:col-span-1" required />
+              <input id="txConcept" type="text" placeholder="Concepto (ej. súper, renta)"
+                class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 md:col-span-2" required />
+
+              <select id="txCategory"
+                class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 md:col-span-1" required></select>
+
+              <select id="txMove"
+                class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 md:col-span-1" required>
+                <option value="Gasto">Gasto</option>
+                <option value="Ingreso">Ingreso</option>
               </select>
-            </div>
-            <div>
-              <label class="text-xs text-slate-300">Detalles</label>
-              <textarea id="fDetalles" rows="4" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40"
-                placeholder="Ej. Necesito una página con galería, mapa y botón de WhatsApp."></textarea>
+
+              <input id="txAmount" type="number" step="0.01" min="0" placeholder="Monto"
+                class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 md:col-span-1" required />
+
+              <div class="md:col-span-6 flex gap-2 mt-1">
+                <button class="px-4 py-2 rounded-xl bg-white text-slate-950 text-sm font-extrabold hover:opacity-90" type="submit">
+                  Guardar
+                </button>
+                <button id="btnCancelEdit" class="hidden px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold hover:bg-white/10" type="button">
+                  Cancelar edición
+                </button>
+
+                <div class="ml-auto flex gap-2 items-center">
+                  <input id="searchTx" type="text" placeholder="Buscar..."
+                    class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 text-sm" />
+                  <select id="filterMove"
+                    class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40 text-sm">
+                    <option value="ALL">Todos</option>
+                    <option value="Gasto">Gastos</option>
+                    <option value="Ingreso">Ingresos</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-lg">Transacciones del mes</h2>
+              <div class="text-sm text-slate-300 mono" id="txCount">0</div>
             </div>
 
-            <button type="submit" class="w-full rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-extrabold hover:opacity-90 transition">
-              Enviar por WhatsApp
+            <div class="mt-3 overflow-auto">
+              <table class="w-full text-sm">
+                <thead class="text-slate-300">
+                  <tr class="border-b border-white/10">
+                    <th class="text-left py-2 pr-2">Fecha</th>
+                    <th class="text-left py-2 px-2">Concepto</th>
+                    <th class="text-left py-2 px-2">Categoría</th>
+                    <th class="text-left py-2 px-2">Mov.</th>
+                    <th class="text-right py-2 px-2">Monto</th>
+                    <th class="text-right py-2 pl-2">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="txTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="resumen" class="reveal rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft">
+            <h2 class="font-extrabold text-lg">Resumen (50/30/20)</h2>
+
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-white/10 p-4 bg-slate-950/40">
+                <div class="text-xs text-slate-300">Ingresos</div>
+                <div class="text-2xl font-extrabold mono" id="sumIncome">$0.00</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 p-4 bg-slate-950/40">
+                <div class="text-xs text-slate-300">Gastos</div>
+                <div class="text-2xl font-extrabold mono" id="sumExpense">$0.00</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 p-4 bg-slate-950/40">
+                <div class="text-xs text-slate-300">Balance</div>
+                <div class="text-2xl font-extrabold mono" id="sumBalance">$0.00</div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs text-slate-300">Necesidades</div>
+                    <div class="text-lg font-bold mono" id="needVal">$0.00</div>
+                  </div>
+                  <div class="text-xs text-slate-300 text-right">
+                    Objetivo<br><span class="mono" id="needGoal">$0.00</span>
+                  </div>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full mt-3 overflow-hidden">
+                  <div id="needBar" class="h-2 bg-cyan-300 w-0"></div>
+                </div>
+                <div class="text-xs text-slate-300 mt-2 mono" id="needPct">0%</div>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs text-slate-300">Deseos</div>
+                    <div class="text-lg font-bold mono" id="wantVal">$0.00</div>
+                  </div>
+                  <div class="text-xs text-slate-300 text-right">
+                    Objetivo<br><span class="mono" id="wantGoal">$0.00</span>
+                  </div>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full mt-3 overflow-hidden">
+                  <div id="wantBar" class="h-2 bg-fuchsia-300 w-0"></div>
+                </div>
+                <div class="text-xs text-slate-300 mt-2 mono" id="wantPct">0%</div>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs text-slate-300">Futuro</div>
+                    <div class="text-lg font-bold mono" id="futureVal">$0.00</div>
+                  </div>
+                  <div class="text-xs text-slate-300 text-right">
+                    Objetivo<br><span class="mono" id="futureGoal">$0.00</span>
+                  </div>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full mt-3 overflow-hidden">
+                  <div id="futureBar" class="h-2 bg-emerald-300 w-0"></div>
+                </div>
+                <div class="text-xs text-slate-300 mt-2 mono" id="futurePct">0%</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 mt-4">
+              Nota: El resumen 50/30/20 se calcula con base en <b>Gastos</b> clasificados por tipo.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Modal Categoría -->
+    <div id="catModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4">
+      <div class="glass bg-slate-950/70 rounded-3xl shadow-soft border border-white/10 w-full max-w-lg p-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="font-bold text-lg" id="catModalTitle">Nueva categoría</h3>
+            <p class="text-xs text-slate-300">Define nombre, tipo y presupuesto mensual.</p>
+          </div>
+          <button id="catModalClose" class="px-3 py-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10">✕</button>
+        </div>
+
+        <form id="catForm" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <input id="catName" type="text" placeholder="Nombre (ej. Comida)"
+            class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40" required />
+          <select id="catType"
+            class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40" required>
+            <option value="Necesidades">Necesidades</option>
+            <option value="Deseos">Deseos</option>
+            <option value="Futuro">Futuro</option>
+          </select>
+          <input id="catBudget" type="number" step="0.01" min="0" placeholder="Presupuesto ($)"
+            class="rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10 outline-none focus:border-cyan-300/40" />
+          <label class="flex items-center gap-2 rounded-xl px-3 py-2 bg-slate-950/40 border border-white/10">
+            <input id="catActive" type="checkbox" class="scale-110" checked />
+            <span class="text-sm text-slate-200">Activa</span>
+          </label>
+
+          <div class="md:col-span-2 flex gap-2 mt-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-white text-slate-950 text-sm font-extrabold hover:opacity-90">Guardar</button>
+            <button id="catModalCancel" type="button" class="px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold hover:bg-white/10">Cancelar</button>
+            <button id="catModalDelete" type="button" class="ml-auto hidden px-4 py-2 rounded-xl bg-red-500 text-slate-950 text-sm font-extrabold hover:opacity-90">
+              Eliminar
             </button>
-
-            <div class="text-[11px] text-slate-400">
-              Al enviar, se abrirá WhatsApp con un mensaje ya escrito.
-            </div>
           </div>
         </form>
       </div>
     </div>
 
-    <footer class="mt-8 text-center text-xs text-slate-400">
-      © <span id="year"></span> PLASMO · Hecho con Tailwind · <a class="underline hover:text-slate-200" href="#inicio">Volver arriba</a>
+    <footer class="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-slate-400">
+      © <span id="year2"></span> CASH · Hecho por PLASMO · <a class="underline hover:text-slate-200" href="#cash">Arriba</a>
     </footer>
-  </section>
+  </main>
 
   <script>
     // ====== CONFIGURACIÓN RÁPIDA ======
     const CONFIG = {
       nombreMarca: "PLASMO",
-      whatsapp: "528442958861", // +52 México + número
+      whatsapp: "528442958861",
       whatsappMensajeBase: "Hola, quiero una cotización. Te comparto detalles:",
     };
 
-    // Links WhatsApp
     function waLink(text) {
       const msg = encodeURIComponent(text);
       return `https://wa.me/${CONFIG.whatsapp}?text=${msg}`;
     }
-
-    // Botones WhatsApp
-    const waHero = document.getElementById("waHero");
-    const waContact = document.getElementById("waContact");
-    const ctaNav = document.getElementById("ctaNav");
 
     const msgDefault = `${CONFIG.whatsappMensajeBase}
 - Servicio:
@@ -493,11 +566,13 @@
 - Presupuesto aproximado:
 - Link de referencia (si tienes):`;
 
-    waHero.href = waLink(msgDefault);
-    waContact.href = waLink(msgDefault);
+    const waHero = document.getElementById("waHero");
+    const waContact = document.getElementById("waContact");
+    if (waHero) waHero.href = waLink(msgDefault);
+    if (waContact) waContact.href = waLink(msgDefault);
 
-    // Año footer
     document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year2").textContent = new Date().getFullYear();
 
     // Reveal on scroll
     const observer = new IntersectionObserver((entries) => {
@@ -505,23 +580,506 @@
         if (e.isIntersecting) e.target.classList.add("show");
       });
     }, { threshold: 0.12 });
-
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Form -> WhatsApp con mensaje armado
-    document.getElementById("contactForm").addEventListener("submit", (ev) => {
-      ev.preventDefault();
+    // ====== ROUTER SIMPLE (hash) ======
+    function showView() {
+      const hash = (location.hash || "#inicio").toLowerCase();
 
-      const nombre = document.getElementById("fNombre").value.trim() || "—";
-      const necesidad = document.getElementById("fNecesidad").value;
-      const detalles = document.getElementById("fDetalles").value.trim() || "—";
+      const isCash = hash.startsWith("#cash");
+      document.getElementById("viewCash").classList.toggle("hidden", !isCash);
+      document.getElementById("viewPortfolio").classList.toggle("hidden", isCash);
 
-      const text = `Hola, soy ${nombre}. Quiero una cotización.
-- Necesito: ${necesidad}
-- Detalles: ${detalles}`;
+      // alternar menús
+      document.getElementById("navCash").classList.toggle("md:flex", isCash);
+      document.getElementById("navCash").classList.toggle("hidden", !isCash);
 
-      window.open(waLink(text), "_blank");
+      document.getElementById("navPortfolio").classList.toggle("md:flex", !isCash);
+      document.getElementById("navPortfolio").classList.toggle("hidden", isCash);
+
+      document.getElementById("ctaNav").classList.toggle("hidden", isCash);
+
+      // al entrar a cash, refrescar renders
+      if (isCash) {
+        renderAll();
+        // si viene con #cash#resumen etc. no es anchor real, así que no hacemos nada extra
+      }
+    }
+    window.addEventListener("hashchange", showView);
+    showView();
+
+    /* ==============================
+       CASH — Organizador de gastos (tu lógica original)
+       - localStorage por mes
+       ============================== */
+
+    const $ = (q) => document.querySelector(q);
+    const LS_KEY = "cash_planner_v1";
+    const TYPES = ["Necesidades","Deseos","Futuro"];
+
+    function money(n){
+      const v = Number(n || 0);
+      return v.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+    }
+    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+    function uid(){ return Math.random().toString(16).slice(2) + Date.now().toString(16); }
+    function ymOf(dateStr){ return (dateStr || "").slice(0,7); }
+    function defaultMonth(){
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth()+1).padStart(2,"0");
+      return `${y}-${m}`;
+    }
+    function loadAll(){
+      try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+      catch { return {}; }
+    }
+    function saveAll(all){ localStorage.setItem(LS_KEY, JSON.stringify(all)); }
+    function ensureMonth(all, ym){
+      if(!all[ym]){
+        all[ym] = {
+          categories: [
+            { id: uid(), name:"Renta", type:"Necesidades", budget: 0, active:true },
+            { id: uid(), name:"Comida", type:"Necesidades", budget: 0, active:true },
+            { id: uid(), name:"Transporte", type:"Necesidades", budget: 0, active:true },
+            { id: uid(), name:"Salidas", type:"Deseos", budget: 0, active:true },
+            { id: uid(), name:"Ahorro", type:"Futuro", budget: 0, active:true },
+          ],
+          transactions: []
+        };
+      }
+      return all[ym];
+    }
+
+    let state = { ym: defaultMonth(), all: loadAll(), editingTxId: null, editingCatId: null };
+    function getMonthState(){ return ensureMonth(state.all, state.ym); }
+
+    function activeCats(){ return getMonthState().categories.filter(c => c.active); }
+    function catById(id){ return getMonthState().categories.find(c => c.id === id); }
+    function monthTransactions(){ return getMonthState().transactions; }
+
+    function computeTotals(){
+      const cats = getMonthState().categories;
+      const txs = monthTransactions();
+      let income = 0, expense = 0;
+      const expenseByCat = new Map();
+      const expenseByType = new Map(TYPES.map(t => [t,0]));
+      for(const t of txs){
+        const amt = Number(t.amount || 0);
+        if(t.move === "Ingreso"){ income += amt; }
+        else {
+          expense += amt;
+          expenseByCat.set(t.categoryId, (expenseByCat.get(t.categoryId) || 0) + amt);
+          const c = cats.find(x => x.id === t.categoryId);
+          if(c) expenseByType.set(c.type, (expenseByType.get(c.type) || 0) + amt);
+        }
+      }
+      return { income, expense, balance: income-expense, expenseByCat, expenseByType };
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      }[m]));
+    }
+
+    function renderCategorySelect(){
+      const sel = $("#txCategory");
+      sel.innerHTML = "";
+      for(const c of activeCats()){
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.name} · ${c.type}`;
+        sel.appendChild(opt);
+      }
+    }
+
+    function renderCategories(){
+      const wrap = $("#catList");
+      wrap.innerHTML = "";
+      const cats = getMonthState().categories;
+
+      if(!cats.length){
+        wrap.innerHTML = `<div class="text-sm text-slate-300">No hay categorías.</div>`;
+        return;
+      }
+
+      for(const c of cats){
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 border border-white/10 rounded-2xl p-3 bg-slate-950/40";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-semibold truncate">${escapeHtml(c.name)}</div>
+            <div class="text-xs text-slate-300">${escapeHtml(c.type)} · Presupuesto: <span class="mono">${money(c.budget)}</span></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs px-2 py-1 rounded-full border border-white/10 ${c.active ? "bg-white/5" : "bg-white/10 text-slate-300"}">
+              ${c.active ? "Activa" : "Inactiva"}
+            </span>
+            <button class="px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm" data-editcat="${c.id}">Editar</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      }
+
+      wrap.querySelectorAll("[data-editcat]").forEach(btn => {
+        btn.addEventListener("click", () => openCatModal(btn.dataset.editcat));
+      });
+    }
+
+    function renderBudget(){
+      const tbody = $("#budgetTable");
+      tbody.innerHTML = "";
+      const { expenseByCat } = computeTotals();
+      const cats = getMonthState().categories;
+      const ordered = [...cats].sort((a,b)=> (b.active - a.active) || a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
+
+      for(const c of ordered){
+        const real = expenseByCat.get(c.id) || 0;
+        const dif = Number(c.budget||0) - real;
+        const over = real > Number(c.budget||0) && Number(c.budget||0) > 0;
+
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-white/10 last:border-b-0";
+        tr.innerHTML = `
+          <td class="py-2 pr-2">
+            <div class="font-medium ${c.active ? "" : "text-slate-400 line-through"}">${escapeHtml(c.name)}</div>
+            <div class="text-xs text-slate-300">${escapeHtml(c.type)}</div>
+          </td>
+          <td class="py-2 px-2 text-right mono">${money(c.budget)}</td>
+          <td class="py-2 px-2 text-right mono">${money(real)}</td>
+          <td class="py-2 pl-2 text-right mono ${over ? "text-red-300 font-semibold" : "text-slate-200"}">${money(dif)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderTransactions(){
+      const tbody = $("#txTable");
+      const search = ($("#searchTx").value || "").toLowerCase().trim();
+      const moveFilter = $("#filterMove").value;
+
+      let txs = [...monthTransactions()].sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+      if(moveFilter !== "ALL") txs = txs.filter(t => t.move === moveFilter);
+      if(search){
+        txs = txs.filter(t =>
+          (t.concept||"").toLowerCase().includes(search) ||
+          (catById(t.categoryId)?.name || "").toLowerCase().includes(search)
+        );
+      }
+
+      $("#txCount").textContent = `${txs.length} movimiento(s)`;
+      tbody.innerHTML = "";
+
+      if(!txs.length){
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-300">Sin movimientos.</td></tr>`;
+        return;
+      }
+
+      for(const t of txs){
+        const c = catById(t.categoryId);
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-white/10 last:border-b-0";
+        tr.innerHTML = `
+          <td class="py-2 pr-2 mono">${t.date || ""}</td>
+          <td class="py-2 px-2">${escapeHtml(t.concept || "")}</td>
+          <td class="py-2 px-2">${c ? escapeHtml(c.name) : "<span class='text-slate-400'>—</span>"}</td>
+          <td class="py-2 px-2">
+            <span class="text-xs px-2 py-1 rounded-full border border-white/10 ${t.move==="Ingreso"?"bg-emerald-500/15 text-emerald-200":"bg-amber-500/15 text-amber-200"}">
+              ${t.move}
+            </span>
+          </td>
+          <td class="py-2 px-2 text-right mono ${t.move==="Ingreso"?"text-emerald-200":"text-amber-200"}">
+            ${money(t.amount)}
+          </td>
+          <td class="py-2 pl-2 text-right">
+            <button class="px-3 py-1 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs" data-edittx="${t.id}">Editar</button>
+            <button class="px-3 py-1 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs text-red-300" data-deltx="${t.id}">Borrar</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      tbody.querySelectorAll("[data-edittx]").forEach(btn => btn.addEventListener("click", () => editTransaction(btn.dataset.edittx)));
+      tbody.querySelectorAll("[data-deltx]").forEach(btn => btn.addEventListener("click", () => deleteTransaction(btn.dataset.deltx)));
+    }
+
+    function renderSummary(){
+      const t = computeTotals();
+      $("#sumIncome").textContent  = money(t.income);
+      $("#sumExpense").textContent = money(t.expense);
+      $("#sumBalance").textContent = money(t.balance);
+
+      const goalNeed = t.income * 0.50;
+      const goalWant = t.income * 0.30;
+      const goalFuture = t.income * 0.20;
+
+      const valNeed = t.expenseByType.get("Necesidades") || 0;
+      const valWant = t.expenseByType.get("Deseos") || 0;
+      const valFuture = t.expenseByType.get("Futuro") || 0;
+
+      $("#needVal").textContent = money(valNeed);
+      $("#wantVal").textContent = money(valWant);
+      $("#futureVal").textContent = money(valFuture);
+
+      $("#needGoal").textContent = money(goalNeed);
+      $("#wantGoal").textContent = money(goalWant);
+      $("#futureGoal").textContent = money(goalFuture);
+
+      const pctNeed = goalNeed > 0 ? (valNeed / goalNeed) : 0;
+      const pctWant = goalWant > 0 ? (valWant / goalWant) : 0;
+      const pctFuture = goalFuture > 0 ? (valFuture / goalFuture) : 0;
+
+      $("#needBar").style.width = `${clamp(pctNeed*100, 0, 140)}%`;
+      $("#wantBar").style.width = `${clamp(pctWant*100, 0, 140)}%`;
+      $("#futureBar").style.width = `${clamp(pctFuture*100, 0, 140)}%`;
+
+      $("#needPct").textContent = `${Math.round(pctNeed*100)}% del objetivo`;
+      $("#wantPct").textContent = `${Math.round(pctWant*100)}% del objetivo`;
+      $("#futurePct").textContent = `${Math.round(pctFuture*100)}% del objetivo`;
+    }
+
+    function renderAll(){
+      renderCategorySelect();
+      renderCategories();
+      renderBudget();
+      renderTransactions();
+      renderSummary();
+      saveAll(state.all);
+    }
+
+    function addOrUpdateTransaction(payload){
+      const ms = getMonthState();
+      if(state.editingTxId){
+        const idx = ms.transactions.findIndex(x => x.id === state.editingTxId);
+        if(idx >= 0) ms.transactions[idx] = { ...ms.transactions[idx], ...payload };
+      } else {
+        ms.transactions.push({ id: uid(), ...payload });
+      }
+
+      state.editingTxId = null;
+      $("#btnCancelEdit").classList.add("hidden");
+      $("#txForm").reset();
+
+      const today = new Date();
+      const tYm = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}`;
+      $("#txDate").value = (state.ym === tYm) ? today.toISOString().slice(0,10) : `${state.ym}-01`;
+
+      renderAll();
+    }
+
+    function editTransaction(id){
+      const ms = getMonthState();
+      const t = ms.transactions.find(x => x.id === id);
+      if(!t) return;
+      state.editingTxId = id;
+
+      $("#txDate").value = t.date || "";
+      $("#txConcept").value = t.concept || "";
+      $("#txCategory").value = t.categoryId || "";
+      $("#txMove").value = t.move || "Gasto";
+      $("#txAmount").value = t.amount ?? "";
+
+      $("#btnCancelEdit").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteTransaction(id){
+      if(!confirm("¿Borrar esta transacción?")) return;
+      const ms = getMonthState();
+      ms.transactions = ms.transactions.filter(x => x.id !== id);
+      renderAll();
+    }
+
+    function openCatModal(id=null){
+      state.editingCatId = id;
+
+      const modal = $("#catModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const delBtn = $("#catModalDelete");
+      delBtn.classList.add("hidden");
+
+      if(id){
+        const c = catById(id);
+        if(!c) return;
+        $("#catModalTitle").textContent = "Editar categoría";
+        $("#catName").value = c.name;
+        $("#catType").value = c.type;
+        $("#catBudget").value = c.budget ?? 0;
+        $("#catActive").checked = !!c.active;
+        delBtn.classList.remove("hidden");
+      } else {
+        $("#catModalTitle").textContent = "Nueva categoría";
+        $("#catForm").reset();
+        $("#catActive").checked = true;
+      }
+    }
+
+    function closeCatModal(){
+      const modal = $("#catModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.editingCatId = null;
+    }
+
+    function saveCategory(payload){
+      const ms = getMonthState();
+      const nameNorm = (payload.name || "").trim().toLowerCase();
+      if(!nameNorm){ alert("Nombre requerido."); return; }
+
+      const exists = ms.categories.find(c =>
+        c.name.trim().toLowerCase() === nameNorm &&
+        c.id !== state.editingCatId
+      );
+      if(exists){ alert("Ya existe una categoría con ese nombre."); return; }
+
+      if(state.editingCatId){
+        const idx = ms.categories.findIndex(c => c.id === state.editingCatId);
+        if(idx >= 0) ms.categories[idx] = { ...ms.categories[idx], ...payload };
+      } else {
+        ms.categories.push({ id: uid(), ...payload });
+      }
+
+      closeCatModal();
+      renderAll();
+    }
+
+    function deleteCategory(id){
+      const ms = getMonthState();
+      const c = catById(id);
+      if(!c) return;
+
+      if(!confirm(`¿Eliminar categoría "${c.name}"?\nTambién se eliminarán sus transacciones del mes.`)) return;
+
+      ms.categories = ms.categories.filter(x => x.id !== id);
+      ms.transactions = ms.transactions.filter(t => t.categoryId !== id);
+
+      closeCatModal();
+      renderAll();
+    }
+
+    function exportCSV(){
+      const ms = getMonthState();
+      const cats = ms.categories;
+      const rows = [ ["Fecha","Concepto","Categoría","Tipo","Movimiento","Monto"].join(",") ];
+      for(const t of ms.transactions){
+        const c = cats.find(x => x.id === t.categoryId);
+        rows.push([
+          safeCsv(t.date),
+          safeCsv(t.concept),
+          safeCsv(c?.name || ""),
+          safeCsv(c?.type || ""),
+          safeCsv(t.move),
+          Number(t.amount||0)
+        ].join(","));
+      }
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cash_${state.ym}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function safeCsv(v){
+      const s = String(v ?? "");
+      if(/[,"\n]/.test(s)) return `"${s.replaceAll('"','""')}"`;
+      return s;
+    }
+
+    // Wire events
+    const monthPicker = document.getElementById("monthPicker");
+    monthPicker.value = state.ym;
+
+    (function initDateDefault(){
+      const today = new Date();
+      const tYm = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}`;
+      const input = $("#txDate");
+      if(input) input.value = (state.ym === tYm) ? today.toISOString().slice(0,10) : `${state.ym}-01`;
+    })();
+
+    monthPicker.addEventListener("change", (e) => {
+      state.ym = e.target.value || defaultMonth();
+      ensureMonth(state.all, state.ym);
+      state.editingTxId = null;
+      $("#btnCancelEdit")?.classList.add("hidden");
+      $("#txForm")?.reset();
+      $("#txDate") && ($("#txDate").value = `${state.ym}-01`);
+      renderAll();
     });
+
+    $("#txForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = $("#txDate").value;
+      if(ymOf(date) !== state.ym){
+        alert("La fecha debe pertenecer al mes seleccionado.");
+        return;
+      }
+      const payload = {
+        date,
+        concept: $("#txConcept").value.trim(),
+        categoryId: $("#txCategory").value,
+        move: $("#txMove").value,
+        amount: Number($("#txAmount").value || 0),
+      };
+      if(!payload.concept) return alert("Concepto requerido.");
+      if(!payload.categoryId) return alert("Selecciona categoría.");
+      if(payload.amount <= 0) return alert("Monto debe ser mayor a 0.");
+      addOrUpdateTransaction(payload);
+    });
+
+    $("#btnCancelEdit")?.addEventListener("click", () => {
+      state.editingTxId = null;
+      $("#btnCancelEdit").classList.add("hidden");
+      $("#txForm").reset();
+      $("#txDate").value = `${state.ym}-01`;
+    });
+
+    $("#searchTx")?.addEventListener("input", renderTransactions);
+    $("#filterMove")?.addEventListener("change", renderTransactions);
+
+    $("#btnAddCat")?.addEventListener("click", () => openCatModal(null));
+    $("#catModalClose")?.addEventListener("click", closeCatModal);
+    $("#catModalCancel")?.addEventListener("click", closeCatModal);
+    $("#catModal")?.addEventListener("click", (e) => { if(e.target.id === "catModal") closeCatModal(); });
+
+    $("#catForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const payload = {
+        name: $("#catName").value.trim(),
+        type: $("#catType").value,
+        budget: Number($("#catBudget").value || 0),
+        active: $("#catActive").checked
+      };
+      if(!TYPES.includes(payload.type)) return alert("Tipo inválido.");
+      saveCategory(payload);
+    });
+
+    $("#catModalDelete")?.addEventListener("click", () => {
+      if(!state.editingCatId) return;
+      deleteCategory(state.editingCatId);
+    });
+
+    document.getElementById("btnExport").addEventListener("click", exportCSV);
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if(!confirm(`¿Resetear datos del mes ${state.ym}?`)) return;
+      state.all[state.ym] = { categories: getMonthState().categories, transactions: [] };
+      state.editingTxId = null;
+      $("#btnCancelEdit")?.classList.add("hidden");
+      $("#txForm")?.reset();
+      $("#txDate") && ($("#txDate").value = `${state.ym}-01`);
+      renderAll();
+    });
+
+    // Boot
+    ensureMonth(state.all, state.ym);
+    renderAll();
   </script>
 </body>
 </html>
