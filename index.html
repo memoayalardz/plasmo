@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLASMO — Portafolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,.08)",
+          },
+          keyframes: {
+            floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },
+            shimmer: { "0%": { backgroundPosition: "0% 50%" }, "100%": { backgroundPosition: "100% 50%" } },
+          },
+          animation: {
+            floaty: "floaty 6s ease-in-out infinite",
+            shimmer: "shimmer 10s linear infinite",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animación suave */
+    html { scroll-behavior: smooth; }
+    /* Glass blur fallback */
+    .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    /* Reveal animations (JS agrega/remove clases) */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans">
+  <!-- Background -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(56,189,248,0.18),rgba(2,6,23,0))]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(40%_40%_at_10%_20%,rgba(168,85,247,0.12),rgba(2,6,23,0))]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(35%_35%_at_90%_30%,rgba(34,211,238,0.10),rgba(2,6,23,0))]"></div>
+    <div class="absolute inset-0 opacity-[.25] bg-[linear-gradient(to_right,rgba(148,163,184,.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,.12)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+  </div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-6xl px-4 py-3">
+      <nav class="glass border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 flex items-center justify-between shadow-soft">
+        <a href="#inicio" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 border border-white/10">
+            <span class="text-sm font-black tracking-wide">P</span>
+          </span>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">PLASMO</div>
+            <div class="text-xs text-slate-300">Web · Sistemas · Soporte</div>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 text-sm text-slate-200">
+          <a class="hover:text-white" href="#servicios">Servicios</a>
+          <a class="hover:text-white" href="#proyectos">Proyectos</a>
+          <a class="hover:text-white" href="#proceso">Proceso</a>
+          <a class="hover:text-white" href="#testimonios">Testimonios</a>
+          <a class="hover:text-white" href="#contacto">Contacto</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a id="ctaNav" href="#contacto"
+             class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-bold hover:opacity-90 transition">
+            <span>Solicitar cotización</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="mx-auto max-w-6xl px-4 pt-10 pb-6 md:pt-16 md:pb-12">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Disponible para proyectos (Saltillo / remoto)
+        </div>
+
+        <h1 class="mt-4 text-4xl md:text-5xl font-black tracking-tight">
+          Sitios y sistemas que <span class="text-cyan-300">sí venden</span> y se mantienen solos.
+        </h1>
+
+        <p class="mt-4 text-slate-200 leading-relaxed">
+          Soy <span class="font-semibold">Luis Guillermo Ayala Rodríguez</span>.
+          Desarrollo web moderno con <span class="font-semibold">Tailwind</span>, <span class="font-semibold">JavaScript</span>,
+          backends en <span class="font-semibold">PHP/MySQL</span> y dashboards.
+          Te ayudo a tener presencia profesional y procesos más rápidos: cotizaciones, reservas, reportes, CRUDs, etc.
+        </p>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a id="waHero" href="#" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
+            <span>WhatsApp ahora</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#proyectos" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+            Ver trabajos
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Landing Pages</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Sistemas a medida</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">APIs / JWT</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">Mantenimiento</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="relative rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft overflow-hidden">
+          <div class="absolute -top-16 -right-24 h-56 w-56 rounded-full bg-cyan-400/20 blur-2xl animate-floaty"></div>
+          <div class="absolute -bottom-20 -left-24 h-56 w-56 rounded-full bg-fuchsia-400/15 blur-2xl animate-floaty"></div>
+
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-sm text-slate-300">Entrega típica</div>
+              <div class="text-2xl font-black mt-1">7–14 días</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2 text-xs text-slate-200">
+              <div class="font-bold">Enfoque</div>
+              <div>Clientes · Conversión</div>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <div class="text-xs text-slate-300">Stack</div>
+              <div class="mt-1 font-bold">Tailwind · JS · PHP · MySQL</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <div class="text-xs text-slate-300">Extras</div>
+              <div class="mt-1 font-bold">SEO · Performance · Analytics</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4 col-span-2">
+              <div class="text-xs text-slate-300">Lo que te entrego</div>
+              <div class="mt-1 font-bold">Diseño + código + versión móvil + botón WhatsApp + guía de uso</div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-white/10 bg-gradient-to-r from-white/10 via-white/5 to-white/10 bg-[length:200%_200%] animate-shimmer p-4">
+            <div class="text-sm font-extrabold">¿Quieres algo simple y efectivo?</div>
+            <div class="text-sm text-slate-200 mt-1">Una landing que convierta + WhatsApp + testimonios + mapa + galería.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS / SOCIAL PROOF -->
+  <section class="mx-auto max-w-6xl px-4 pb-8">
+    <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+      <div class="text-xs text-slate-300">Ideal para</div>
+      <div class="mt-2 grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Estéticas / Salones</div>
+        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Restaurantes / Bares</div>
+        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Servicios técnicos</div>
+        <div class="rounded-2xl bg-slate-950/40 border border-white/10 p-4">Gobierno / Reportes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="mx-auto max-w-6xl px-4 py-10">
+    <div class="reveal flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-3xl font-black tracking-tight">Servicios</h2>
+        <p class="mt-2 text-slate-200">Paquetes claros. Sin humo. Enfocado a resultados.</p>
+      </div>
+      <a href="#contacto" class="hidden md:inline-flex items-center gap-2 text-sm font-bold text-cyan-300 hover:text-cyan-200">
+        Pedir propuesta <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <!-- Servicio 1 -->
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="text-sm text-slate-300">Para vender ya</div>
+        <div class="mt-1 text-xl font-extrabold">Landing Page</div>
+        <ul class="mt-4 space-y-2 text-sm text-slate-200">
+          <li>✅ Diseño moderno + móvil</li>
+          <li>✅ Botón WhatsApp + CTA</li>
+          <li>✅ Secciones: servicios, galería, mapa</li>
+          <li>✅ SEO básico + performance</li>
+        </ul>
+        <div class="mt-5 flex items-center justify-between">
+          <span class="text-xs text-slate-300">Entrega: 7–10 días</span>
+          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+        </div>
+      </div>
+
+      <!-- Servicio 2 -->
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="text-sm text-slate-300">Automatiza tu chamba</div>
+        <div class="mt-1 text-xl font-extrabold">Sistema a medida</div>
+        <ul class="mt-4 space-y-2 text-sm text-slate-200">
+          <li>✅ CRUD (usuarios, roles, permisos)</li>
+          <li>✅ Reportes PDF / Word</li>
+          <li>✅ Dashboards y filtros</li>
+          <li>✅ API REST + JWT</li>
+        </ul>
+        <div class="mt-5 flex items-center justify-between">
+          <span class="text-xs text-slate-300">Entrega: según alcance</span>
+          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+        </div>
+      </div>
+
+      <!-- Servicio 3 -->
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="text-sm text-slate-300">Que no se caiga</div>
+        <div class="mt-1 text-xl font-extrabold">Mantenimiento</div>
+        <ul class="mt-4 space-y-2 text-sm text-slate-200">
+          <li>✅ Cambios de texto/imagenes</li>
+          <li>✅ Backups y actualizaciones</li>
+          <li>✅ Optimización velocidad</li>
+          <li>✅ Soporte técnico</li>
+        </ul>
+        <div class="mt-5 flex items-center justify-between">
+          <span class="text-xs text-slate-300">Mensual o por evento</span>
+          <a href="#contacto" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Cotizar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="mx-auto max-w-6xl px-4 py-10">
+    <div class="reveal">
+      <h2 class="text-3xl font-black tracking-tight">Proyectos</h2>
+      <p class="mt-2 text-slate-200">Ejemplos listos para clientes. Cambia títulos y links por los tuyos.</p>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+      <!-- Proyecto -->
+      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold">Sistema de Reuniones y Acuerdos</h3>
+            <p class="mt-2 text-sm text-slate-200">
+              Registro de reuniones, órdenes del día, acuerdos, seguimientos y adjuntos. Exporta reportes y controla permisos por usuario.
+            </p>
+          </div>
+          <span class="rounded-full bg-cyan-400/15 border border-cyan-300/20 text-cyan-200 text-xs px-3 py-1">Web App</span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">PHP</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">MySQL</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JWT</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Tailwind</span>
+        </div>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
+          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
+        </div>
+      </article>
+
+      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold">Dashboard de Indicadores</h3>
+            <p class="mt-2 text-sm text-slate-200">
+              Filtros por tema/fecha, tabla paginada y resumen anual. Ideal para reportes ejecutivos con gráficos.
+            </p>
+          </div>
+          <span class="rounded-full bg-fuchsia-400/15 border border-fuchsia-300/20 text-fuchsia-200 text-xs px-3 py-1">Dashboard</span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JavaScript</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Fetch API</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">API REST</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Charts</span>
+        </div>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
+          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
+        </div>
+      </article>
+
+      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold">Landing Page para negocio</h3>
+            <p class="mt-2 text-sm text-slate-200">
+              Página de alto impacto con galería, menú/servicios, reseñas, mapa y CTA directo a WhatsApp.
+            </p>
+          </div>
+          <span class="rounded-full bg-emerald-400/15 border border-emerald-300/20 text-emerald-200 text-xs px-3 py-1">Marketing</span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Tailwind</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">SEO</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">Performance</span>
+        </div>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
+          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
+        </div>
+      </article>
+
+      <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold">Organizador / Calculadora de gastos</h3>
+            <p class="mt-2 text-sm text-slate-200">
+              Formulario con cálculos, categorías, totales, exportación y guardado local. Ideal para negocios y finanzas personales.
+            </p>
+          </div>
+          <span class="rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs px-3 py-1">Tool</span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">HTML</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">JS</span>
+          <span class="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1">LocalStorage</span>
+        </div>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-extrabold hover:opacity-90">Ver demo</a>
+          <a href="#" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Código</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="mx-auto max-w-6xl px-4 py-10">
+    <div class="reveal">
+      <h2 class="text-3xl font-black tracking-tight">Proceso de trabajo</h2>
+      <p class="mt-2 text-slate-200">Esto aumenta confianza y te cierra más ventas.</p>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-4 gap-4">
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xs text-slate-300">Paso 1</div>
+        <div class="mt-1 font-extrabold">Diagnóstico</div>
+        <div class="mt-2 text-sm text-slate-200">Objetivo, audiencia, oferta y contenido.</div>
+      </div>
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xs text-slate-300">Paso 2</div>
+        <div class="mt-1 font-extrabold">Diseño</div>
+        <div class="mt-2 text-sm text-slate-200">Propuesta visual + estructura de conversión.</div>
+      </div>
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xs text-slate-300">Paso 3</div>
+        <div class="mt-1 font-extrabold">Desarrollo</div>
+        <div class="mt-2 text-sm text-slate-200">Implementación, animaciones, performance, SEO.</div>
+      </div>
+      <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xs text-slate-300">Paso 4</div>
+        <div class="mt-1 font-extrabold">Entrega</div>
+        <div class="mt-2 text-sm text-slate-200">Publicación + guía de uso + soporte inicial.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="mx-auto max-w-6xl px-4 py-10">
+    <div class="reveal">
+      <h2 class="text-3xl font-black tracking-tight">Testimonios</h2>
+      <p class="mt-2 text-slate-200">Pon 2–3 reales. Si no tienes, usa reseñas de Facebook y pide permiso.</p>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <blockquote class="text-sm text-slate-200">“Nos dejó la página lista para vender. La gente ya pregunta directo por WhatsApp.”</blockquote>
+        <figcaption class="mt-4 text-xs text-slate-300">— Cliente de negocio local</figcaption>
+      </figure>
+      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <blockquote class="text-sm text-slate-200">“El sistema nos redujo mucho trabajo manual. Reportes claros y filtros rápidos.”</blockquote>
+        <figcaption class="mt-4 text-xs text-slate-300">— Usuario administrativo</figcaption>
+      </figure>
+      <figure class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+        <blockquote class="text-sm text-slate-200">“Buen soporte. Resuelve rápido y deja todo documentado.”</blockquote>
+        <figcaption class="mt-4 text-xs text-slate-300">— Cliente de mantenimiento</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="mx-auto max-w-6xl px-4 py-12">
+    <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10 shadow-soft">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div>
+          <h2 class="text-3xl font-black tracking-tight">¿Listo para cotizar?</h2>
+          <p class="mt-2 text-slate-200">
+            Si me dices <span class="font-semibold">qué vendes</span>, <span class="font-semibold">tu ciudad</span> y
+            <span class="font-semibold">qué quieres lograr</span>, te propongo una solución y tiempos.
+          </p>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <a id="waContact" href="#"
+               class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-extrabold text-slate-950 hover:opacity-90 transition">
+              WhatsApp
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="mailto:lguillermoayala@hotmail.com"
+               class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+              Correo
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="mt-6 text-sm text-slate-200">
+            <div class="font-extrabold">Contacto directo</div>
+            <div class="mt-1 text-slate-300">
+              Email: <span class="text-slate-100">lguillermoayala@hotmail.com</span><br />
+              WhatsApp: <span class="text-slate-100">844 295 8861</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="rounded-3xl border border-white/10 bg-slate-950/40 p-6" id="contactForm">
+          <div class="text-sm font-extrabold">Mensaje rápido</div>
+          <p class="mt-1 text-xs text-slate-300">Esto abrirá WhatsApp con tu mensaje armado.</p>
+
+          <div class="mt-4 space-y-3">
+            <div>
+              <label class="text-xs text-slate-300">Tu nombre</label>
+              <input id="fNombre" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40" placeholder="Ej. Karla" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300">¿Qué necesitas?</label>
+              <select id="fNecesidad" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40">
+                <option>Landing Page</option>
+                <option>Sistema a medida</option>
+                <option>Mantenimiento</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-300">Detalles</label>
+              <textarea id="fDetalles" rows="4" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:border-cyan-300/40"
+                placeholder="Ej. Necesito una página con galería, mapa y botón de WhatsApp."></textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-extrabold hover:opacity-90 transition">
+              Enviar por WhatsApp
+            </button>
+
+            <div class="text-[11px] text-slate-400">
+              Al enviar, se abrirá WhatsApp con un mensaje ya escrito.
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="mt-8 text-center text-xs text-slate-400">
+      © <span id="year"></span> PLASMO · Hecho con Tailwind · <a class="underline hover:text-slate-200" href="#inicio">Volver arriba</a>
+    </footer>
+  </section>
+
+  <script>
+    // ====== CONFIGURACIÓN RÁPIDA ======
+    const CONFIG = {
+      nombreMarca: "PLASMO",
+      whatsapp: "528442958861", // +52 México + número
+      whatsappMensajeBase: "Hola, quiero una cotización. Te comparto detalles:",
+    };
+
+    // Links WhatsApp
+    function waLink(text) {
+      const msg = encodeURIComponent(text);
+      return `https://wa.me/${CONFIG.whatsapp}?text=${msg}`;
+    }
+
+    // Botones WhatsApp
+    const waHero = document.getElementById("waHero");
+    const waContact = document.getElementById("waContact");
+    const ctaNav = document.getElementById("ctaNav");
+
+    const msgDefault = `${CONFIG.whatsappMensajeBase}
+- Servicio:
+- Ciudad:
+- Urgencia:
+- Presupuesto aproximado:
+- Link de referencia (si tienes):`;
+
+    waHero.href = waLink(msgDefault);
+    waContact.href = waLink(msgDefault);
+
+    // Año footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Form -> WhatsApp con mensaje armado
+    document.getElementById("contactForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+
+      const nombre = document.getElementById("fNombre").value.trim() || "—";
+      const necesidad = document.getElementById("fNecesidad").value;
+      const detalles = document.getElementById("fDetalles").value.trim() || "—";
+
+      const text = `Hola, soy ${nombre}. Quiero una cotización.
+- Necesito: ${necesidad}
+- Detalles: ${detalles}`;
+
+      window.open(waLink(text), "_blank");
+    });
+  </script>
+</body>
+</html>
